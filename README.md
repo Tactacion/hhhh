@@ -109,3 +109,7 @@ To regenerate from a new scan:
 python scripts/segment.py        # Segment MRI → NIfTI regions
 python scripts/generate_meshes.py  # Convert NIfTI → STL meshes
 ```
+
+## Note on ml-backend
+
+`ml-backend/fdm_solver.py`, `run.py`, `segmentation_service.py` and `uncertainty.py` are byte-identical to `cheesyhacky/synovia/ml-backend`; develop and test them there. `gemini_service.py` and `main.py` differ between the two copies.
