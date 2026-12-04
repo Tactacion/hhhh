@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" width="920" height="504" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One click splits into two branches inside websocket_fea(): the FDM solve feeds the mesh deformation, the stress bounds and the recovery curve, while the LLM analysis is built from the click payload only.">
+  <title>What one click on a mesh sets off</title>
+  <desc>The click payload goes to three steps in the WebSocket handler. The FDM solve sends the displacement field to the 3D viewer and its peak stress to the bounds and recovery step. The LLM analysis calls the Kimi API and sends five sections to the clinical tab. Nothing flows from the solver into the LLM step.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="503" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the WebSocket handler -->
+  <rect x="348" y="44" width="224" height="316" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="364" y="66" font-size="12" fill="#898781">websocket_fea() in main.py</text>
+
+  <!-- input: what the browser sends -->
+  <rect x="36" y="180" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="128" y="208" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Click on a mesh</text>
+  <text x="128" y="227" text-anchor="middle" font-size="12" fill="#52514e">structure, point, age</text>
+
+  <!-- the three steps in the handler -->
+  <rect x="368" y="84" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">FDM solve</text>
+  <text x="460" y="131" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">fdm_solver.py</text>
+
+  <rect x="368" y="180" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="208" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Bounds + recovery</text>
+  <text x="460" y="227" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">uncertainty.py</text>
+
+  <rect x="368" y="276" width="184" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="460" y="304" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">LLM analysis</text>
+  <text x="460" y="323" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini_service.py</text>
+
+  <!-- external LLM API -->
+  <rect x="368" y="388" width="184" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="460" y="416" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Kimi K2 Turbo</text>
+  <text x="460" y="435" text-anchor="middle" font-size="12" fill="#52514e">api.moonshot.ai</text>
+
+  <!-- outputs: where each result shows up on the page -->
+  <rect x="700" y="84" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="792" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">3D viewer</text>
+  <text x="792" y="131" text-anchor="middle" font-size="12" fill="#52514e">selected mesh deforms</text>
+
+  <rect x="700" y="180" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="792" y="208" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Side panel</text>
+  <text x="792" y="227" text-anchor="middle" font-size="12" fill="#52514e">uncertainty + recovery</text>
+
+  <rect x="700" y="276" width="184" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="792" y="304" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Side panel</text>
+  <text x="792" y="323" text-anchor="middle" font-size="12" fill="#52514e">clinical tab</text>
+
+  <!-- click -> the three steps -->
+  <polyline fill="none" points="128,180 128,116 368,116" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="242" y="106" text-anchor="middle" font-size="12" fill="#52514e">point / 90, clamped</text>
+
+  <line x1="220" y1="212" x2="368" y2="212" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="284" y="202" text-anchor="middle" font-size="12" fill="#52514e">point, age, name</text>
+
+  <polyline fill="none" points="128,244 128,308 368,308" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="242" y="298" text-anchor="middle" font-size="12" fill="#52514e">region, age, procedure, reason</text>
+
+  <!-- solver -> bounds and recovery -->
+  <line x1="460" y1="148" x2="460" y2="180" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="168" font-size="12" fill="#52514e">peak stress</text>
+
+  <!-- steps -> page -->
+  <line x1="552" y1="116" x2="700" y2="116" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="636" y="106" text-anchor="middle" font-size="12" fill="#52514e">12x12x12 field</text>
+
+  <line x1="552" y1="212" x2="700" y2="212" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="636" y="202" text-anchor="middle" font-size="12" fill="#52514e">bounds, curve</text>
+
+  <line x1="552" y1="308" x2="700" y2="308" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="636" y="298" text-anchor="middle" font-size="12" fill="#52514e">5 JSON sections</text>
+
+  <!-- LLM step <-> Kimi API -->
+  <line x1="449" y1="340" x2="449" y2="388" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="439" y="380" text-anchor="end" font-size="12" fill="#52514e">prompt</text>
+  <line x1="471" y1="388" x2="471" y2="340" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="481" y="380" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- legend: two box kinds repeat -->
+  <rect x="36" y="470" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="482" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="470" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="164" y="482" font-size="12" fill="#52514e">external service</text>
+</svg>
