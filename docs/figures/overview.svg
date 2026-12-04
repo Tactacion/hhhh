@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: the browser talks to one FastAPI process, which serves the pre-built meshes in stl/, saves uploaded scans and calls the Kimi API. The scripts are a separate offline pipeline that writes to segmented_regions/ and 3d_meshes/.">
+  <title>Synovia overview: the running app and the offline scripts</title>
+  <desc>Top panel: browser, FastAPI backend, the stl/ and uploads/ folders, with the Kimi API outside. Bottom panel: scripts/segment.py writes region masks, scripts/generate_meshes.py turns them into meshes. No arrow joins the two panels.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="499" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: what runs when the app is used -->
+  <rect x="16" y="44" width="644" height="256" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="32" y="66" font-size="12" fill="#898781">the app - frontend/ and ml-backend/</text>
+
+  <!-- group panel: the offline scripts -->
+  <rect x="16" y="328" width="888" height="120" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="32" y="350" font-size="12" fill="#898781">scripts/ - run by hand on the sample scan, never called by the app</text>
+
+  <!-- row 1: browser, backend, external LLM API -->
+  <rect x="36" y="84" width="168" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="120" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Browser</text>
+  <text x="120" y="131" text-anchor="middle" font-size="12" fill="#52514e">React + three.js</text>
+
+  <rect x="480" y="84" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="564" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">FastAPI backend</text>
+  <text x="564" y="131" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">ml-backend/main.py</text>
+
+  <rect x="716" y="84" width="168" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="800" y="112" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Kimi K2 Turbo</text>
+  <text x="800" y="131" text-anchor="middle" font-size="12" fill="#52514e">api.moonshot.ai</text>
+
+  <!-- row 2: the two folders the backend touches -->
+  <rect x="256" y="212" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="340" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Uploaded scans</text>
+  <text x="340" y="259" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">uploads/&lt;case_id&gt;/</text>
+
+  <rect x="480" y="212" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="564" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Brain meshes</text>
+  <text x="564" y="259" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">stl/ (61 files)</text>
+
+  <!-- row 3: the offline pipeline -->
+  <rect x="36" y="364" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="120" y="392" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Segment MRI</text>
+  <text x="120" y="411" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">scripts/segment.py</text>
+
+  <rect x="256" y="364" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="340" y="392" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Region masks</text>
+  <text x="340" y="411" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">segmented_regions/</text>
+
+  <rect x="480" y="364" width="168" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="564" y="392" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Build meshes</text>
+  <text x="564" y="411" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">generate_meshes.py</text>
+
+  <rect x="716" y="364" width="168" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="800" y="392" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Region meshes</text>
+  <text x="800" y="411" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">3d_meshes/</text>
+
+  <!-- browser <-> backend -->
+  <line x1="204" y1="106" x2="480" y2="106" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="342" y="96" text-anchor="middle" font-size="12" fill="#52514e">scan upload, click over WebSocket</text>
+  <line x1="480" y1="128" x2="204" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="342" y="145" text-anchor="middle" font-size="12" fill="#52514e">STL meshes, field, analysis</text>
+
+  <!-- backend <-> Kimi API -->
+  <line x1="648" y1="106" x2="716" y2="106" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="682" y="96" text-anchor="middle" font-size="12" fill="#52514e">prompt</text>
+  <line x1="716" y1="128" x2="648" y2="128" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="682" y="145" text-anchor="middle" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- backend -> uploads/ (a dead end: nothing reads it back) -->
+  <polyline fill="none" points="500,148 500,180 340,180 340,212" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="420" y="170" text-anchor="middle" font-size="12" fill="#52514e">saves scan</text>
+
+  <!-- stl/ -> backend -->
+  <line x1="564" y1="212" x2="564" y2="148" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="574" y="186" font-size="12" fill="#52514e">STL files</text>
+
+  <!-- offline pipeline -->
+  <line x1="204" y1="396" x2="256" y2="396" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="230" y="386" text-anchor="middle" font-size="12" fill="#52514e">writes</text>
+  <line x1="424" y1="396" x2="480" y2="396" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="452" y="386" text-anchor="middle" font-size="12" fill="#52514e">reads</text>
+  <line x1="648" y1="396" x2="716" y2="396" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="682" y="386" text-anchor="middle" font-size="12" fill="#52514e">writes</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="36" y="466" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="478" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="466" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="164" y="478" font-size="12" fill="#52514e">stored files</text>
+  <rect x="254" y="466" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="276" y="478" font-size="12" fill="#52514e">external service</text>
+</svg>
